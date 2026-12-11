@@ -5,6 +5,8 @@
 > **一张静态平面图 → 并行原生 RGBA 拆层 → 60fps 真实 3D 视差短视频（零 AI 变形）**  
 > Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition.
 
+> 🔥 **Part 2 商业海报新技能**：想把商品图 / 人像照做成带 AI 卖点分析 & 3D 空间文字穿插的 60fps 杂志/电商动态海报？请看姊妹仓库 [banana3-3d-poster](https://github.com/maobao-ai/banana3-3d-poster)
+
 ![2.5D 宣传效果预览](assets/showcase_promo.png)
 
 ![5层原生RGBA拆图与回叠校验](assets/showcase_layers.png)
