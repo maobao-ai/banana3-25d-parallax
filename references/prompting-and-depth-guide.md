@@ -18,15 +18,15 @@
   - `"Preserve the exact original framing, perspective, lighting, brushwork, and exact pixel coordinates—do not crop, zoom, pan, add borders, or shift any element."`
 - **Inpainting Invariants (`L1`, `L2`, `L3`)**: Explicitly name EVERY removed object AND describe what continuous texture fills the hidden region behind it (e.g., `"seamlessly inpainting continuous rippling turquoise creek water all the way to the bottom edge"`).
 
-## 3. 3D Depth Intensity Presets (`low` / `medium` / `high`, Default: `high`)
+## 3. 3D Depth Intensity Presets (`low` / `medium` / `high`, Default: `medium`)
 
 | Tier | Camera & Zoom (`scene_config.json`) | Optical DOF (`L1 blur_sigma`) | Best For |
 | :--- | :--- | :--- | :--- |
 | **`low`（低）** | `amp_x: 24`, `amp_y: 8`, `dolly_z: 36`, `yaw_deg: -0.9`, `base_zoom: 1.10` | `0.6` | Tight-framed portraits, subtle ambient drift |
-| **`medium`（中）** | `amp_x: 44`, `amp_y: 14`, `dolly_z: 68`, `yaw_deg: -1.55`, `base_zoom: 1.14` | `1.0` | Balanced cinematic 2.5D scenes |
-| **`high`（高 · 默认）** | `amp_x: 68`, `amp_y: 22`, `dolly_z: 105`, `yaw_deg: -2.2`, `base_zoom: 1.22` | `1.5` | Dramatic anime, fantasy, and deep landscape showcases |
+| **`medium`（中 · 默认）** | `amp_x: 44`, `amp_y: 14`, `dolly_z: 68`, `yaw_deg: -1.55`, `base_zoom: 1.14` | `1.0` | Balanced cinematic 2.5D scenes (default) |
+| **`high`（高）** | `amp_x: 68`, `amp_y: 22`, `dolly_z: 105`, `yaw_deg: -2.2`, `base_zoom: 1.22` | `1.5` | Dramatic anime, fantasy, and deep landscape showcases |
 
-## 4. Standard `scene_config.json` Template (Default: `high`)
+## 4. Standard `scene_config.json` Template (Default: `medium`)
 
 ```json
 {
@@ -35,15 +35,15 @@
   "fps": 60,
   "duration": 8.0,
   "focal_length": 1400.0,
-  "base_zoom": 1.22,
+  "base_zoom": 1.14,
   "vignette": 0.15,
   "output_name": "parallax_25d_60fps.mp4",
   "camera": {
-    "amp_x": 68.0,
-    "amp_y": 22.0,
-    "dolly_z": 105.0,
-    "yaw_deg": -2.2,
-    "pitch_deg": 0.75
+    "amp_x": 44.0,
+    "amp_y": 14.0,
+    "dolly_z": 68.0,
+    "yaw_deg": -1.55,
+    "pitch_deg": 0.55
   },
   "fx": {
     "type": "embers",
@@ -51,7 +51,7 @@
     "seed": 42
   },
   "layers": [
-    { "file": "L1.png", "z": 2400, "blur_sigma": 1.5 },
+    { "file": "L1.png", "z": 2400, "blur_sigma": 1.0 },
     { "file": "L2.png", "z": 1500, "motion": { "bob_y": 8.0, "bob_y_freq": 2.0, "alpha_pulse": 0.12 } },
     { "file": "L3.png", "z": 960,  "motion": { "bob_y": 5.0, "rot_deg": 0.7, "rot_pivot": [0.5, 0.7] } },
     { "file": "L4.png", "z": 620 }
